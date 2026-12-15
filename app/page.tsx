@@ -5,8 +5,8 @@ const WHATSAPP_NUMBER = "8801887202436"; // আপনার নম্বর, দ
 const categories = ["Sunglasses", "Eyeglasses", "Blue-light glasses"];
 
 const products = [
-  { code: "D45", name: "Classic Black", price: "৳ ---", image: "/products/D45.jpg" },
-  { code: "B42", name: "Blush Pink", price: "৳ ---", image: "/products/B42.jpg" },
+  { code: "D29", name: "Classic Black", price: "৳ ---", image: "/products/D29.jpeg" },
+  { code: "B42", name: "Blush Pink", price: "৳ ---", image: "/products/B42.jpeg" },
   { code: "A01", name: "Aviator Gold", price: "৳ ---", image: "" },
   { code: "C07", name: "Cat-Eye Tortoise", price: "৳ ---", image: "" },
 ];
