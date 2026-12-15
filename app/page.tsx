@@ -1,12 +1,14 @@
+
+import Image from "next/image";
 const WHATSAPP_NUMBER = "8801887202436"; // আপনার নম্বর, দেশের কোডসহ, + ছাড়া
 
 const categories = ["Sunglasses", "Eyeglasses", "Blue-light glasses"];
 
 const products = [
-  { code: "D45", name: "Classic Black", price: "৳ ---" },
-  { code: "B42", name: "Blush Pink", price: "৳ ---" },
-  { code: "A01", name: "Aviator Gold", price: "৳ ---" },
-  { code: "C07", name: "Cat-Eye Tortoise", price: "৳ ---" },
+  { code: "D45", name: "Classic Black", price: "৳ ---", image: "/products/D45.jpg" },
+  { code: "B42", name: "Blush Pink", price: "৳ ---", image: "/products/B42.jpg" },
+  { code: "A01", name: "Aviator Gold", price: "৳ ---", image: "" },
+  { code: "C07", name: "Cat-Eye Tortoise", price: "৳ ---", image: "" },
 ];
 
 const steps = [
@@ -71,15 +73,26 @@ export default function Home() {
       <section id="shop" className="mx-auto max-w-6xl px-6 pb-16">
         <h2 className="mb-7 font-serif text-3xl font-bold">Best sellers</h2>
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          {products.map((p) => (
+                    {products.map((p) => (
             <a key={p.code} href="#">
-              <div className="flex aspect-square items-center justify-center bg-[#ece4d4] text-sm text-[#5a5446]">
-                Code: {p.code}
+              <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#ece4d4] text-sm text-[#5a5446]">
+                {p.image ? (
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 50vw"
+                    className="object-cover object-[50%_35%]"
+                  />
+                ) : (
+                  <span>Code: {p.code}</span>
+                )}
               </div>
               <p className="mt-3 font-semibold">{p.name}</p>
               <p className="text-[#4f5668]">{p.price}</p>
             </a>
           ))}
+          
         </div>
       </section>
 
