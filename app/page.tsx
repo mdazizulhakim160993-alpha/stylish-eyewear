@@ -1,15 +1,7 @@
-
 import Image from "next/image";
-const WHATSAPP_NUMBER = "8801887202436"; // আপনার নম্বর, দেশের কোডসহ, + ছাড়া
+import { products, WHATSAPP_NUMBER } from "./products";
 
 const categories = ["Sunglasses", "Eyeglasses", "Blue-light glasses"];
-
-const products = [
-  { code: "D29", name: "Classic Black", price: "৳ ---", image: "/products/D29.jpeg" },
-  { code: "B42", name: "Blush Pink", price: "৳ ---", image: "/products/B42.jpeg" },
-  { code: "A01", name: "Aviator Gold", price: "৳ ---", image: "" },
-  { code: "C07", name: "Cat-Eye Tortoise", price: "৳ ---", image: "" },
-];
 
 const steps = [
   { title: "1. Choose", text: "Pick your frames and add them to the cart." },
@@ -73,8 +65,8 @@ export default function Home() {
       <section id="shop" className="mx-auto max-w-6xl px-6 pb-16">
         <h2 className="mb-7 font-serif text-3xl font-bold">Best sellers</h2>
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-                    {products.map((p) => (
-            <a key={p.code} href="#">
+          {products.map((p) => (
+            <a key={p.code} href={`/product/${p.code}`}>
               <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-[#ece4d4] text-sm text-[#5a5446]">
                 {p.image ? (
                   <Image
@@ -92,7 +84,6 @@ export default function Home() {
               <p className="text-[#4f5668]">{p.price}</p>
             </a>
           ))}
-          
         </div>
       </section>
 
